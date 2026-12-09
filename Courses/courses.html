@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Search</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            margin: 15px;
+        }
+
+        fieldset {
+            background-color: white;
+            margin: 20px;
+        }
+
+        ol {
+            text-align: left;
+            line-height: 2;
+        }
+
+        li {
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2><em>Available Courses</em></h2>
+
+    <input type="search" id="search" placeholder="Search Courses">
+
+    <fieldset>
+        <ol>
+            <li>Python Programming</li>
+            <li>Java Programming</li>
+            <li>Web Development</li>
+            <li>Artificial Intelligence</li>
+            <li>Data Science</li>
+            <li>Cloud Computing</li>
+            <li>Cyber Security</li>
+            <li>Machine Learning</li>
+            <li>Data Structures</li>
+            <li>Blockchain Technology</li>
+        </ol>
+    </fieldset>
+
+    <script>
+
+        let listItems = document.querySelectorAll("ol li");
+
+        let searchBox = document.querySelector("#search");
+
+        searchBox.addEventListener("keyup", () => {
+
+            let searchText = searchBox.value.toLowerCase();
+
+            listItems.forEach((item) => {
+
+                item.style.display =
+                    item.textContent.toLowerCase().includes(searchText)
+                        ? "block"
+                        : "none";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
